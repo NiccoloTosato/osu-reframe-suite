@@ -1,0 +1,17 @@
+systems:
+- name: odo
+  descr: Odo system.
+  hostnames: ['odo\d+']
+  partitions:
+  - name: batch
+    descr: Use nodes from Slurm partition batch
+    scheduler: slurm
+    launcher: local
+    # If you care about GPU binding or cores per task, you must set it here, it is not handled by tests
+    # Tests only handle -N/-n/--ntasks-per-node
+    access: ['-A gen243 -p batch']
+    environs: ['osu_test']
+
+environments:
+- name: osu_test
+
